@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIND X</title>
+
+<style>
+:root{
+  --green:#1faa59;
+  --dark:#0f3d2e;
+  --bg:#f4fff8;
+}
+
+*{
+  box-sizing:border-box;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont;
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  padding-bottom:80px;
+}
+
+/* HEADER */
+header{
+  text-align:center;
+  padding:10px 0;
+  font-size:22px;
+  font-weight:700;
+  color:var(--green);
+  letter-spacing:1px;
+}
+
+/* SECTIONS */
+.section{
+  display:none;
+  padding:14px;
+  animation:fade 0.3s ease;
+}
+.section.active{display:block;}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(10px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* INPUT */
+input{
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  font-size:16px;
+  border-radius:12px;
+  border:1px solid #ccc;
+}
+
+/* BUTTON */
+button.calc-btn{
+  width:100%;
+  padding:12px;
+  margin-top:8px;
+  border:none;
+  border-radius:22px;
+  background:var(--green);
+  color:#fff;
+  font-size:16px;
+  font-weight:600;
+}
+button.calc-btn:active{
+  transform:scale(0.95);
+}
+
+/* RESULT */
+.result{
+  margin-top:12px;
+  font-weight:700;
+}
+
+/* BOTTOM NAV */
+.bottom-nav{
+  position:fixed;
+  bottom:0;
+  width:100%;
+  height:80px;
+  background:var(--dark);
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  box-shadow:0 -4px 10px rgba(0,0,0,0.25);
+}
+
+.tab{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  color:#cceedd;
+  font-size:10px;
+  font-weight:700;
+}
+
+.tab img{
+  width:26px;
+  height:26px;
+  filter:brightness(0) invert(1);
+  transition:0.25s;
+}
+
+.tab.active{
+  color:#ffffff;
+}
+
+.tab.active img{
+  transform:translateY(-4px) scale(1.15);
+}
+</style>
+</head>
+
+<body>
+
+<header>FIND X</header>
+
+<!-- TAB 1 : BASIC CALCULATOR -->
+<div class="section active" id="basic">
+  <input id="a" type="number" placeholder="ENTER NUMBER 1">
+  <input id="b" type="number" placeholder="ENTER NUMBER 2">
+  <button class="calc-btn" onclick="basicCalc()">ADD</button>
+  <div class="result" id="basicRes"></div>
+</div>
+
+<!-- TAB 2 : SIP CALCULATOR -->
+<div class="section" id="sip">
+  <input id="sipAmt" type="number" placeholder="MONTHLY INVESTMENT (₹)">
+  <input id="sipRate" type="number" placeholder="ANNUAL RETURN %">
+  <input id="sipYears" type="number" placeholder="YEARS">
+  <button class="calc-btn" onclick="sipCalc()">CALCULATE SIP</button>
+  <div class="result" id="sipRes"></div>
+</div>
+
+<!-- TAB 3 : STOCK CALCULATOR -->
+<div class="section" id="stock">
+  <input id="buy" type="number" placeholder="BUY PRICE">
+  <input id="sell" type="number" placeholder="SELL PRICE">
+  <input id="qty" type="number" placeholder="QUANTITY">
+  <button class="calc-btn" onclick="stockCalc()">CALCULATE PROFIT</button>
+  <div class="result" id="stockRes"></div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+
+  <div class="tab active" onclick="switchTab('basic',this)">
+    <img src="https://cdn-icons-png.flaticon.com/512/891/891175.png">
+    <div>BASIC CALCULATOR</div>
+  </div>
+
+  <div class="tab" onclick="switchTab('sip',this)">
+    <img src="https://cdn-icons-png.flaticon.com/512/2331/2331940.png">
+    <div>SIP CALCULATOR</div>
+  </div>
+
+  <div class="tab" onclick="switchTab('stock',this)">
+    <img src="https://cdn-icons-png.flaticon.com/512/1828/1828911.png">
+    <div>STOCK CALCULATOR</div>
+  </div>
+
+</div>
+
+<script>
+function switchTab(id,el){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+
+/* BASIC */
+function basicCalc(){
+  let x=Number(a.value), y=Number(b.value);
+  if(isNaN(x)||isNaN(y)){
+    basicRes.innerText="ENTER BOTH NUMBERS";
+    return;
+  }
+  basicRes.innerText="RESULT : "+(x+y);
+}
+
+/* SIP */
+function sipCalc(){
+  let P=+sipAmt.value;
+  let r=+sipRate.value/12/100;
+  let n=+sipYears.value*12;
+  if(P<=0||r<=0||n<=0){
+    sipRes.innerText="ENTER VALID VALUES";
+    return;
+  }
+  let fv=P*((Math.pow(1+r,n)-1)/r)*(1+r);
+  sipRes.innerText="FUTURE VALUE : ₹ "+Math.round(fv).toLocaleString();
+}
+
+/* STOCK */
+function stockCalc(){
+  let profit=(sell.value-buy.value)*qty.value;
+  if(isNaN(profit)){
+    stockRes.innerText="ENTER VALID VALUES";
+    return;
+  }
+  stockRes.innerText="PROFIT : ₹ "+profit.toLocaleString();
+}
+</script>
+
+</body>
+</html>
